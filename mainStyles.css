@@ -124,140 +124,144 @@ a {
   }
 
   .timeline {
-    
     position: relative;
-   
-    width:100%;
+    width: 100%;
     max-width: 1000px;
     margin: 0 auto;
     padding: 15px 0;
-   
+    box-sizing: border-box;
   }
 
+  /* the vertical line */
   .timeline::after {
-    /* border:solid 2px rgb(0, 121, 32); */
     content: '';
     position: absolute;
-    width: 5px;
+    width: 4px;
     background: #342002;
     top: 0;
     bottom: 0;
     left: 50%;
-    margin-left: 0px;
+    transform: translateX(-50%);
   }
 
   .container {
-    padding: 20px 25px;
     position: relative;
-    background: inherit;
     width: 50%;
+    padding: 20px 0;
+    box-sizing: border-box;
   }
 
   .container.left {
     left: 0;
-  }
-  
-  .container.right {
-    left: 50%;
+    padding-right: 90px;
   }
 
+  .container.right {
+    left: 50%;
+    padding-left: 90px;
+  }
+
+  /* dot on the line */
   .container::after {
     content: '';
     position: absolute;
     width: 16px;
     height: 16px;
-    top: calc(50% - 8px);
-    right: 38px;
-    background:#e2ded1;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #e2ded1;
     border: 2px solid #342002;
-    border-radius: 16px;
-    z-index: 1;
+    border-radius: 50%;
+    z-index: 2;
   }
 
-
-.container.right::after {
-    left: -7px;
+  .container.left::after {
+    right: -10px;
   }
-  
+
+  .container.right::after {
+    left: -10px;
+  }
+
+  /* connector from the dot to the icon */
   .container::before {
     content: '';
     position: absolute;
-    width: 50px;
+    width: 32px;
     height: 2px;
     top: calc(50% - 1px);
-    right: 50px;
     background: #342002;
     z-index: 1;
   }
 
-  /* line on icon(right) */
-  .container.right::before {
-    left: 8px;
+  .container.left::before {
+    right: 0;
   }
-  
+
+  .container.right::before {
+    left: 0;
+  }
+
   .container .date {
     position: absolute;
-    display: inline-block;
-    top: calc(50% - 10px);
-    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
     font-size: 1.5em;
     font-weight: bold;
     color: #342002;
     text-transform: uppercase;
     letter-spacing: 1px;
+    white-space: nowrap;
     z-index: 1;
   }
 
+  .container.left .date {
+    left: calc(100% + 30px);
+  }
 
-.container.left .date {
-    right: -125px;
-  }
-  
   .container.right .date {
-    left: -135px;
+    right: calc(100% + 30px);
   }
-  
+
   .container .icon {
     position: absolute;
-    display: inline-block;
-    width: 42px;
-    height: 25px;
-    padding: 9px 0;
-    top: calc(50% - 20px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    line-height: 40px;
+    box-sizing: border-box;
     background-color: rgba(241,239,233,255);
     border: 2px solid #342002;
-    border-radius: 40px;
+    border-radius: 50%;
     text-align: center;
     font-size: 18px;
-    color:#342002;
+    color: #342002;
     z-index: 1;
   }
-  
+
   .container.left .icon {
-    right: 88px;
+    right: 30px;
   }
-  
+
   .container.right .icon {
-    left: 56px;
+    left: 30px;
   }
 
   .container .content {
-    /* border: 3px solid brown; */
-    padding: 80px 70px 100px 90px;
+    padding: 40px;
     background-color: #e2ded1;
     position: relative;
-    height:250px;
-    width:250px;
+    box-sizing: border-box;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     row-gap: 15px;
+    overflow-wrap: break-word;
   }
 
- 
-
   .container .content a{
-    
     color:rgb(255, 243, 223);
     background-color:#342002;
     font-size:1.3em;
@@ -266,32 +270,153 @@ a {
     padding:10px;
   }
 
- 
+  .container .content a.repo-link{
+    align-self: center;
+    color:#342002;
+    background-color:transparent;
+    font-size:1em;
+    font-weight:normal;
+    padding:0;
+    text-decoration:underline;
+  }
+
+  .container .content a.repo-link:hover{
+    opacity:0.7;
+  }
 
   .container .content .description{
-    margin-top:8px;
-   font-size:1.4em;
-   line-height:1em;
-   color: #342002;
-   font-weight: 400;
+    font-size:1.4em;
+    line-height:1.2em;
+    color: #342002;
+    font-weight: 400;
   }
 
-
-
-.container.right .content {
-    padding: 80px 70px 100px 90px;
-    margin-left:50px;
-   
-   
-  }
-  
   .container .content h2 {
-    margin: 0 0 10px 0;
+    margin: 0;
     font-size: 1.8em;
-    font-weight: normal;
     color: #342002;
     font-weight: bolder;
-   
+  }
+
+  /* tablet: tighten spacing */
+  @media (max-width: 1024px) {
+    .container-intro {
+      font-size: 1.2em;
+      gap: 30px;
+    }
+
+    .container-intro img {
+      max-width: 180px;
+    }
+
+    .container .content {
+      padding: 30px;
+    }
+
+    .container .content h2 {
+      font-size: 1.5em;
+    }
+
+    .container .content .description {
+      font-size: 1.2em;
+    }
+
+    .container .date {
+      font-size: 1.2em;
+    }
+  }
+
+  /* mobile: single column, line on the left, date inside the card flow */
+  @media (max-width: 768px) {
+    .header .title h1 {
+      font-size: 2em !important;
+      text-align: center;
+    }
+
+    .container-intro {
+      flex-direction: column;
+      gap: 20px;
+      font-size: 1.2em;
+      padding: 20px;
+      border-width: 6px;
+      text-align: center;
+    }
+
+    .container-intro img {
+      max-width: 160px;
+    }
+
+    .typewriter p {
+      white-space: normal;
+      border-right: none;
+      animation: none;
+      letter-spacing: normal;
+    }
+
+    .projects {
+      font-size: 2em;
+      margin: 40px 0 20px;
+    }
+
+    .timeline {
+      padding: 15px 15px 15px 0;
+    }
+
+    .timeline::after {
+      left: 30px;
+    }
+
+    .container,
+    .container.left,
+    .container.right {
+      left: 0;
+      width: 100%;
+      padding: 15px 0 15px 70px;
+    }
+
+    .container::after,
+    .container::before {
+      display: none;
+    }
+
+    .container .icon,
+    .container.left .icon,
+    .container.right .icon {
+      left: 12px;
+      right: auto;
+      top: 30px;
+      transform: none;
+      width: 40px;
+      height: 40px;
+      line-height: 36px;
+      font-size: 16px;
+    }
+
+    .container .date,
+    .container.left .date,
+    .container.right .date {
+      position: static;
+      transform: none;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1em;
+    }
+
+    .container .content {
+      padding: 24px;
+    }
+
+    .container .content h2 {
+      font-size: 1.3em;
+    }
+
+    .container .content a {
+      font-size: 1.1em;
+    }
+
+    .container .content .description {
+      font-size: 1.05em;
+    }
   }
 
   .springSemester{
